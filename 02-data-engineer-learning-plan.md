@@ -3,7 +3,7 @@
 Built-in connectors inside the platform
 - Upload Files. manual. 
 - Standard Connectors. S3, kafka. batch/incremental-batch/streaming. 
-- Managed Connectors. Saas-apps/databases. efficient incremental reads/writes. 
+- Managed Connectors. Saas-apps/databases/APIs. efficient incremental reads/writes. Low code, fully-managed, UI/API, highly efficient. 
 
 Ingestion methods:
 - batch ingestion: all data is re-ingested each run. 
@@ -57,11 +57,51 @@ managed tables: default, stored inside databricks.
 
 external tables: databricks only manage the table's metadata. Supports multiple formats such as Delta Lake. Good for sharing data across platforms, using existing external data. 
 
+To include the _metadata column (file name, file modification time), you must explicitly select it in your read query when specifying the source
+- `_metadata.file_modification_time`
+- `_metadata.file_name`
 
+`_rescued_data` captures mismatched/unparseable fields as JSON during data ingestion, preserving non-conforming input values in your Lakehouse tables, instead of dropping them. 
 
+json-formatted data in a column, can be these types:
+- string. less performant. `json_column:key_name_1:key_name_2`
+- struct. enforces the json schema, more efficient querying than string. `json_column.key_name_1.key_name_2`
+- variant. semi-structured, flexible, best performance. `json_column:key_name_1:key_name_2`
 
+```sql
+select schema_of_json('my_json_string');
+/* 
+get things like:
+STRUCT<event_id: BIGINT, tags: ARRAY<STRING>, user: STRUCT<id: STRING, vip: BOOLEAN>>
+*/
 
+select from_json(json_col, 'STRUCT<event_id: BIGINT, tags: ARRAY<STRING>, user: STRUCT<id: STRING, vip: BOOLEAN>>') as struct_column from table;
 
+select * from text.`/Volumes/catalog_name/schema_name/volume_name/.../json_folder_name`;
+
+select * -- auto infers schema, turns top-level keys to columns
+from read_files(
+  '/Volumes/catalog_name/schema_name/volume_name/.../json_folder_name',
+  format => 'json' 
+)
+;
+
+select explode(my_array_col) from my_table;
+select parse_json('my_json_string'); -- convert to a variant
+```
+
+Data from external sources to Streaming Delta Tables, using serverless compute "Declarative Pipelines":
+- The job collects credentials from Unity Catalog.
+- The job reaches out to the publicly accessible data source (API, open OLAP port, ...).
+- Transforms the data, and stores it to a Streaming Delta Table.
+
+Data from external databases to Streaming Delta Tables:
+- The classic compute "Declarative Pipelines" job collects credentials from UC
+- Connect and collect data from your Database sources (Ingestion Gateway to for networking)
+- The latest state and staging data are saved to your Unity Catalog volume
+- A "Serverless Declarative Pipelines" job processes the collected data to your Streaming Delta Tables
+
+Partner Connect. Lets you create trial accounts with select Databricks tech partners, and connect your Databricks workspace to partner solutions from the Databricks UI. Allows you to try partner solutions using your data in Databricks. 
 
 
 ## Deploy Workloads with Lakeflow Jobs
