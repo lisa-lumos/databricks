@@ -1,5 +1,5 @@
 # Data Engineer Learning Plan
-## Data Ingestion with Lakeflow Connect
+## Lakeflow Connect: Data Ingestion
 Built-in connectors inside the platform
 - Upload Files. manual. 
 - Standard Connectors. S3, kafka. batch/incremental-batch/streaming. 
@@ -103,15 +103,17 @@ Data from external databases to Streaming Delta Tables:
 
 Partner Connect. Lets you create trial accounts with select Databricks tech partners, and connect your Databricks workspace to partner solutions from the Databricks UI. Allows you to try partner solutions using your data in Databricks. 
 
-Other ingestion features
+Other ingestion features:
 - Lakehouse Federation. query external data sources (mysql, psql, snowflake, etc) without moving data. 
 - Zerobus. write event data directly into lakehouse, high throughput, near real-time. 
 - Data sharing. share data across platforms/clouds/regions. 
 
 Databricks marketplace. Open exchange for all data products - datasets/notebooks/dashboards/ML models etc. 
 
-## Deploy Workloads with Lakeflow Jobs
+## Lakeflow Jobs: Deploy Workloads
+Orchestrate workload within Databricks - notebooks, SQL queries, dashboards, pipelines, etc.
 
+Trigger types: scheduled/continuous/file-arrival/table-updates. 
 
 
 ## Build Data Pipelines with Apache Spark Declarative Pipelines
