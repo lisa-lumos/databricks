@@ -113,8 +113,29 @@ Databricks marketplace. Open exchange for all data products - datasets/notebooks
 ## Lakeflow Jobs: Deploy Workloads
 Orchestrate workload within Databricks - notebooks, SQL queries, dashboards, pipelines, etc.
 
-Trigger types: scheduled/continuous/file-arrival/table-updates. 
+Trigger types: manual/scheduled/continuous/file-arrival/table-updates/API. 
 
+A "job" is what get scheduled, and can contain multiple tasks as a DAG. A task can contain a notebook/script/query/dbt/etc, and can depend on other tasks. 
+
+Compute options:
+- Interactive clusters. Shared by multiple users, for ad-hoc uses. Not cost efficient, avoid in prod. 
+- Job Clusters. Terminate when the job ends, so ~50% cheaper. Subject to start-up times. Can reuse the same cluster across tasks for to save cost.
+- Serverless. faster cluster, auto-scale, lower cost. 
+- SQL warehouses. For sql queries, dashboards/BI. high concurrency, auto-scaling, auto start/stop, adjustable cluster size, max clusters config for peak loads. 
+
+A job can have many tasks, and each can have their own compute resource. 
+
+If a task uses serverless compute, can set mode:
+- standard mode: longer startup time, cost-efficient
+- performance optimized mode: faster startup time, for time-sensitive workloads
+
+Job-level parameters override task-level parameters when both define the same key.
+
+You can set up task/job notifications. 
+
+Task notebook path etc can be from git. 
+
+A job can have a defined max concurrent runs, and so can be queued. 
 
 ## Build Data Pipelines with Apache Spark Declarative Pipelines
 
