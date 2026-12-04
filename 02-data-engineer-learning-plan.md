@@ -129,13 +129,18 @@ If a task uses serverless compute, can set mode:
 - standard mode: longer startup time, cost-efficient
 - performance optimized mode: faster startup time, for time-sensitive workloads
 
-Job-level parameters override task-level parameters when both define the same key.
-
 You can set up task/job notifications. 
 
 Task notebook path etc can be from git. 
 
 A job can have a defined max concurrent runs, and so can be queued. 
+
+Job parameters: key-val pairs defined for the job. Applied to all tasks in the job. Can be overridden when triggering. 
+
+Task parameters: key-val pairs defined for the task. Support condition execution, looping, passing context between tasks. Created during execution, ideal for decisions that depend on processing results. `{{job.start_time.day}}`, `{{task.name}}`. 
+
+
+Job-level parameters override task-level parameters when both define the same key.
 
 ## Build Data Pipelines with Apache Spark Declarative Pipelines
 
