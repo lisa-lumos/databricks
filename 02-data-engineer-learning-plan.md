@@ -142,6 +142,31 @@ Task parameters: key-val pairs defined for the task. Support condition execution
 
 Job-level parameters override task-level parameters when both define the same key.
 
+
+Advanced task types:
+- Run-if tasks: Control task execution based on the outcomes of upstream tasks. 
+  - all succeeded
+  - at least one succeeded
+  - none failed (some could be skipped)
+  - custom combinations
+  - ...
+- If/Else tasks: allowing branches based on data conditions, processing results, or business rules.
+- For Each tasks: the same logic is applied to multiple data partitions/parameters, with optionally parallel nested tasks.
+
+Failed task can be rerun, optionally with different parameters, or logics, with audit trails. 
+
+Job performance monitoring. `system.lakeflow` is a built-in, read-only schema that logs all job activity across workspaces in the region. Contains these tables:
+- jobs: Job basic info
+- job_tasks: Task basic defs
+- job_run_timeline: Each job run over time
+- job_task_run_timeline: Each task run over time
+- Pipelines: Pipelines basic info
+
+Actionable Insights:
+- High Planning Time: need for better partitioning, or metadata optimization
+- High Execution Time: opportunities for join optimization, broadcast strategies, or skew handling
+- Resource Bottlenecks: memory, CPU, or I/O constraints that require cluster config adjustments
+
 ## Build Data Pipelines with Apache Spark Declarative Pipelines
 
 
