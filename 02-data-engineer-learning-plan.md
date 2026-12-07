@@ -118,9 +118,9 @@ Trigger types: manual/scheduled/continuous/file-arrival/table-updates/API.
 A "job" is what get scheduled, and can contain multiple tasks as a DAG. A task can contain a notebook/script/query/dbt/etc, and can depend on other tasks. 
 
 Compute options:
-- Interactive clusters. Shared by multiple users, for ad-hoc uses. Not cost efficient, avoid in prod. 
-- Job Clusters. Terminate when the job ends, so ~50% cheaper. Subject to start-up times. Can reuse the same cluster across tasks for to save cost.
-- Serverless. faster cluster, auto-scale, lower cost. 
+- Interactive clusters. Shared by multiple users, for ad-hoc uses. Can have contention -> performance unpredictable. Not cost efficient, avoid in prod. 
+- Job Clusters. Terminate when the job ends, so ~50% cheaper. Subject to start-up times. Can reuse the same cluster across tasks for to save cost. Each job gets dedicated compute resources -> predictable performance. Requires more config/managements than serverless. Cost components includes DBUs, infra cost, ops cost. 
+- Serverless. faster cluster, auto-scale, lower cost. Optimal choice for most prod workloads, because of its ops simplicity, perf optimization, reliability, cloud-independence. Cost component is only DBUs - single bill that includes infra and ops cost. 
 - SQL warehouses. For sql queries, dashboards/BI. high concurrency, auto-scaling, auto start/stop, adjustable cluster size, max clusters config for peak loads. 
 
 A job can have many tasks, and each can have their own compute resource. 
@@ -139,9 +139,7 @@ Job parameters: key-val pairs defined for the job. Applied to all tasks in the j
 
 Task parameters: key-val pairs defined for the task. Support condition execution, looping, passing context between tasks. Created during execution, ideal for decisions that depend on processing results. `{{job.start_time.day}}`, `{{task.name}}`. 
 
-
 Job-level parameters override task-level parameters when both define the same key.
-
 
 Advanced task types:
 - Run-if tasks: Control task execution based on the outcomes of upstream tasks. 
@@ -167,7 +165,17 @@ Actionable Insights:
 - High Execution Time: opportunities for join optimization, broadcast strategies, or skew handling
 - Resource Bottlenecks: memory, CPU, or I/O constraints that require cluster config adjustments
 
-## Build Data Pipelines with Apache Spark Declarative Pipelines
+Break complex DAGs into logical business units, rather than technical components. Each module should represent a cohesive business function that can be developed/tested/deployed independently.
+
+Parent jobs orchestrate child jobs, creating clean separation of concerns while maintaining overall workflow coordination.
+
+Child jobs can be reused across multiple parent workflows.
+
+Jobs supports execution of notebooks from Git, can specify repo/brach/tag/auth.
+
+Enable Photon acceleration for faster/cheaper job execution. 
+
+## Apache Spark Declarative Pipelines
 
 
 
