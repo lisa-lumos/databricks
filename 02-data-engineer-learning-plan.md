@@ -176,6 +176,12 @@ Jobs supports execution of notebooks from Git, can specify repo/brach/tag/auth.
 Enable Photon acceleration for faster/cheaper job execution. 
 
 ## Apache Spark Declarative Pipelines
+Spark declarative pipelines can move data Bronze -> Silver -> Gold, after Lakeflow Connect ingests them. 
+
+The medallion architecture:
+- Bronze. The raw data ingestion layer. Data is brought in as-is, sometimes with additional metadata columns.
+- Silver. Where cleaning and transformation happen, turning raw data into a more usable/refined table.
+- Gold. The final business-level aggregates. For downstream use cases: reporting, machine learning, AI, streaming analytics, etc.
 
 
 
