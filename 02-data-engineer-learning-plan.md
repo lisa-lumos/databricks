@@ -183,6 +183,14 @@ The medallion architecture:
 - Silver. Where cleaning and transformation happen, turning raw data into a more usable/refined table.
 - Gold. The final business-level aggregates. For downstream use cases: reporting, machine learning, AI, streaming analytics, etc.
 
+Streaming Tables (ST): Support for streaming/incremental data processing. 
+- `create or refresh streaming table ... as select ... from stream read_files();`. 
+- `create or refresh streaming table ... as select ... from stream my_upstream_st;`. 
+
+Materialized Views (MV): Records are processed as required, to return accurate results for the current data state. uses serverless compute.  
+- `create or refresh materialized view  ... as ...`
+
+Write pipeline code using sql or py files (recommended), or use notebooks. 
 
 
 ## DevOps Essentials for Data Engineering
